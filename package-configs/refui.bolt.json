@@ -1,0 +1,6 @@
+{
+  "config": "com.rdkcentral.refui.json",
+  "bitbake": {
+    "image": "refui-bolt-image"
+  }
+}
