@@ -9,6 +9,40 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=e4dac5c6ab169aa212feb5028853a579"
 SECTION = "net"
 RDEPENDS:${PN} = "lighttpd-module-dirlisting \
                   lighttpd-module-indexfile \
+				  lighttpd-module-access \
+				  lighttpd-module-accesslog \
+				  lighttpd-module-ajp13 \
+				  lighttpd-module-alias \
+				  lighttpd-module-auth \
+				  lighttpd-module-authn-file \
+				  lighttpd-module-cgi \
+				  lighttpd-module-deflate \
+				  lighttpd-module-dirlisting \
+				  lighttpd-module-evasive \
+				  lighttpd-module-evhost \
+				  lighttpd-module-expire \
+				  lighttpd-module-extforward \
+				  lighttpd-module-fastcgi \
+				  lighttpd-module-indexfile \
+				  lighttpd-module-openssl \
+				  lighttpd-module-proxy \
+				  lighttpd-module-redirect \
+				  lighttpd-module-rewrite \
+				  lighttpd-module-rrdtool \
+				  lighttpd-module-scgi \
+				  lighttpd-module-secdownload \
+				  lighttpd-module-setenv \
+				  lighttpd-module-simple-vhost \
+				  lighttpd-module-sockproxy \
+				  lighttpd-module-ssi \
+				  lighttpd-module-staticfile \
+				  lighttpd-module-status \
+				  lighttpd-module-uploadprogress \
+				  lighttpd-module-userdir \
+				  lighttpd-module-usertrack \
+				  lighttpd-module-vhostdb \
+				  lighttpd-module-webdav \
+				  lighttpd-module-wstunnel \
                   lighttpd-module-staticfile"
 RRECOMMENDS:${PN} = "lighttpd-module-access \
                      lighttpd-module-accesslog"
