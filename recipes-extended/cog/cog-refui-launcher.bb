@@ -1,22 +1,15 @@
-SUMMARY = "Script which configures and launches cog"
+SUMMARY = "Script which configures and launches cog with development tools, prepared for REF-UI"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
-
-FILESEXTRAPATHS:prepend = "${THISDIR}/files:"
 
 SRC_URI += "file://cog-refui-launcher"
 
 RDEPENDS:${PN} += "cog"
-
-S = "${WORKDIR}"
-
-do_compile[noexec] = "1"
-do_configure[noexec] = "1"
-do_patch[noexec] = "1"
+RDEPENDS:${PN} += "wpe-webkit-web-inspector-plugin"
+RDEPENDS:${PN} += "shared-mime-info"
 
 do_install() {
   install -d ${D}${bindir}
-  install -m 0555 ${S}/cog-refui-launcher ${D}${bindir}/cog-launcher
+  install -m 0555 ${WORKDIR}/cog-refui-launcher ${D}${bindir}/cog-launcher
+  sed -i "0,/export WEBKIT_/s//export WEBKIT_INSPECTOR_HTTP_SERVER=0.0.0.0:12345\nexport WEBKIT_/" ${D}${bindir}/cog-launcher
 }
-
-FILES:${PN} += "${bindir}"

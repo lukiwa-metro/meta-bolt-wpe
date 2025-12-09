@@ -4,8 +4,11 @@ export WEBKIT_GST_QUIRKS=rialto
 export WEBKIT_GST_HOLE_PUNCH_QUIRK=rialto
 export WEBKIT_GST_ENABLE_AUDIO_MIXER=1
 
-#/usr/sbin/lighttpd -f /etc/lighttpd/lighttpd.conf
 
-/usr/sbin/lighttpd -f /etc/lighttpd/lighttpd.conf -D &
+# NOTE: 
+# lighttpd needs to be in /usr/bin due to AppArmor
+# it needs to have /var/log and /var/tmp created
+/usr/bin/lighttpd -f /etc/lighttpd/lighttpd.conf -D &
 
-/usr/bin/cog --enable-encrypted-media=1 --set-permissions=all --enable-write-console-messages-to-stdout=1 "$@"
+# --disable-web-security=1 is needed to load refui from file:// URI.
+/usr/bin/cog --enable-encrypted-media=1 --set-permissions=all --enable-write-console-messages-to-stdout=1 --disable-web-security=1 "$@"
